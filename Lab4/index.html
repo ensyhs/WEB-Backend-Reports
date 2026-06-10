@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Лабораторна робота №4</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            line-height:1.7;
+            max-width:1200px;
+            margin:auto;
+            padding:40px;
+            background:#f5f7fa;
+        }
+
+        section{
+            background:white;
+            padding:25px;
+            margin-bottom:20px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.08);
+        }
+
+        h1,h2,h3{
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid #ddd;
+        }
+
+        th,td{
+            padding:10px;
+            vertical-align:top;
+        }
+
+        .code{
+            background:#f4f4f4;
+            padding:10px;
+            border-radius:8px;
+            overflow:auto;
+            white-space:pre-wrap;
+        }
+
+        img{
+            width:100%;
+        }
+    </style>
+</head>
+<body>
+
+<p>
+    <a href="../index.html"
+       style="display:inline-block;padding:10px 15px;background:#9cae6e;color:white;text-decoration:none;border-radius:8px;">
+        ← Назад до змісту звітів
+    </a>
+</p>
+
+<h1>ЛАБОРАТОРНА РОБОТА №4</h1>
+
+<h2>
+    РОЗШИРЕНІ МОЖЛИВОСТІ NODE.JS-ДОДАТКІВ: ЛОГУВАННЯ, ЗАВАНТАЖЕННЯ ФАЙЛІВ,
+    МОНІТОРИНГ ПРОДУКТИВНОСТІ
+</h2>
+
+<section>
+    <h2>Зміст</h2>
+
+    <ol>
+        <li>Актуальність теми</li>
+        <li>Мета роботи</li>
+        <li>Завдання роботи</li>
+        <li>Використані технології</li>
+        <li>Покроковий план виконання</li>
+        <li>Файлова структура</li>
+        <li>Реалізовані маршрути</li>
+        <li>Реалізація логування</li>
+        <li>Реалізація завантаження файлів</li>
+        <li>Реалізація моніторингу</li>
+        <li>Тестування</li>
+        <li>Контрольні питання</li>
+        <li>Висновки</li>
+    </ol>
+</section>
+
+<section>
+    <h2>1. Актуальність теми</h2>
+
+    <p>
+        Для серверної частини Smart Cat Care важливо не тільки обробляти HTTP-запити, а й
+        записувати події у логи, приймати файли від користувачів і контролювати стан сервера.
+        Це допомагає знаходити помилки, перевіряти роботу API та оцінювати продуктивність
+        застосунку.
+    </p>
+</section>
+
+<section>
+    <h2>2. Мета роботи</h2>
+
+    <p>
+        Ознайомитися з розширеними можливостями Node.js-додатків: логуванням HTTP-запитів
+        і подій, завантаженням файлів на сервер, обробкою помилок та моніторингом стану
+        серверного процесу.
+    </p>
+</section>
+
+<section>
+    <h2>3. Завдання роботи</h2>
+
+    <ul>
+        <li>Створити базовий сервер на Node.js та Express.</li>
+        <li>Підключити Morgan для логування HTTP-запитів у консоль.</li>
+        <li>Підключити Winston для запису логів у файл app.log.</li>
+        <li>Реалізувати middleware для обробки помилок.</li>
+        <li>Реалізувати завантаження одного файлу через Multer.</li>
+        <li>Реалізувати завантаження кількох файлів у папку uploads.</li>
+        <li>Додати валідацію типу та розміру файлів.</li>
+        <li>Створити маршрут /status для перегляду uptime та використання пам'яті.</li>
+        <li>Реалізувати вимірювання часу відповіді кожного запиту.</li>
+        <li>Запустити застосунок через PM2 та переглянути логи.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>4. Використані технології</h2>
+
+    <table>
+        <tr>
+            <th>Технологія</th>
+            <th>Призначення</th>
+        </tr>
+        <tr>
+            <td>Node.js</td>
+            <td>Середовище виконання JavaScript на сервері.</td>
+        </tr>
+        <tr>
+            <td>Express</td>
+            <td>Створення HTTP-сервера та маршрутів.</td>
+        </tr>
+        <tr>
+            <td>Morgan</td>
+            <td>Логування HTTP-запитів у консоль.</td>
+        </tr>
+        <tr>
+            <td>Winston</td>
+            <td>Файлове логування подій та помилок.</td>
+        </tr>
+        <tr>
+            <td>Multer</td>
+            <td>Прийом і збереження файлів на сервері.</td>
+        </tr>
+        <tr>
+            <td>PM2</td>
+            <td>Запуск процесу Node.js та моніторинг його роботи.</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>5. Файлова структура проєкту</h2>
+
+    <pre class="code">WEB-Backend-smart-cat-care
+│
+├── Lab4
+│   ├── public
+│   │   └── index.html
+│   ├── testFiles
+│   ├── uploads
+│   ├── app.log  (створюється після запуску сервера)
+│   ├── app.js
+│   ├── package-lock.json
+│   └── package.json</pre>
+</section>
+
+<section>
+    <h2>6. Реалізовані маршрути</h2>
+
+    <table>
+        <tr>
+            <th>Метод</th>
+            <th>Маршрут</th>
+            <th>Опис</th>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/</td>
+            <td>Головна HTML-сторінка для перевірки завантаження файлів.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/api</td>
+            <td>Перевірка роботи сервера у JSON-форматі.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/upload</td>
+            <td>Завантаження одного файлу.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/upload-multiple</td>
+            <td>Завантаження кількох файлів, максимум 5.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/status</td>
+            <td>Повертає uptime сервера та використання пам'яті.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/error-test</td>
+            <td>Тестовий маршрут для перевірки логування помилок.</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>7. Реалізація логування</h2>
+
+    <p>
+        Morgan використовується для виводу HTTP-запитів у консоль. Winston використовується для
+        запису подій у файл app.log. У логах зберігається запуск сервера, оброблені запити,
+        час виконання, завантаження файлів та помилки.
+    </p>
+
+    <pre class="code">app.use(morgan("combined"));
+
+const logger = winston.createLogger({
+    level: "info",
+    format: winston.format.combine(
+        winston.format.timestamp(),
+        winston.format.json()
+    ),
+    transports: [
+        new winston.transports.File({
+            filename: path.join(__dirname, "app.log")
+        })
+    ]
+});</pre>
+</section>
+
+<section>
+    <h2>8. Реалізація завантаження файлів</h2>
+
+    <p>
+        Для завантаження файлів використано Multer. Файли зберігаються у папку uploads. Дозволені
+        формати: jpg, png, pdf. Максимальний розмір одного файлу — 1 MB.
+    </p>
+
+    <pre class="code">const upload = multer({
+    storage,
+    fileFilter,
+    limits: {
+        fileSize: 1024 * 1024
+    }
+});
+
+app.post("/upload", upload.single("file"), (req, res, next) =&gt; {
+    res.json({
+        message: "File uploaded successfully",
+        file: mapFile(req.file)
+    });
+});
+
+app.post("/upload-multiple", upload.array("files", 5), (req, res, next) =&gt; {
+    res.json({
+        message: "Files uploaded successfully",
+        files: req.files.map(mapFile)
+    });
+});</pre>
+</section>
+
+<section>
+    <h2>9. Реалізація моніторингу</h2>
+
+    <p>
+        Маршрут /status повертає час роботи сервера та інформацію про використання пам'яті.
+        Middleware вимірює час обробки кожного запиту і записує його у лог.
+    </p>
+
+    <pre class="code">app.get("/status", (req, res) =&gt; {
+    res.json({
+        uptime: process.uptime(),
+        memoryUsage: process.memoryUsage()
+    });
+});</pre>
+</section>
+
+<section>
+    <h2>10. Тестування</h2>
+
+    <h3>10.1 Запуск сервера</h3>
+    <img src="assets/images/0serverStart.png">
+
+
+    <h3>10.2 Головна сторінка</h3>
+    <img src="assets/images/1mainPage.png">
+
+
+    <h3>10.3 Статус сервера</h3>
+    <img src="assets/images/2serverStatus.png">
+
+
+    <h3>10.4 Завантаження одного файлу</h3>
+    <img src="assets/images/5upload.png">
+    <img src="assets/images/6uploadSuccess.png">
+
+
+    <h3>10.5 Папка uploads</h3>
+    <img src="assets/images/7uploadSuccessProof.png">
+
+
+    <h3>10.6 Завантаження кількох файлів</h3>
+    <img src="assets/images/8uploadFew.png">
+    <img src="assets/images/9uploadFewSuccess.png">
+
+    <h3>10.5 Папка uploads</h3>
+    <img src="assets/images/10uploadFewSuccessProof.png">
+
+    <h3>10.7 Помилка валідації (занадто великий файл)</h3>
+    <img src="assets/images/3uploadBig.png">
+    <img src="assets/images/4errorUploadBig.png">
+
+    <h3>10.8 Логи Winston</h3>
+    <img src="assets/images/11logWinston.png">
+
+
+    <h3>10.9 PM2</h3>
+    <img src="assets/images/12pmList.png">
+    <img src="assets/images/13pmMonit.png">
+
+</section>
+
+<section>
+    <h2>11. GitHub репозиторій</h2>
+
+    <p>
+        Repository:
+        https://github.com/ensyhs/WEB-Backend-smart-cat-care
+    </p>
+
+    <p>
+        Live Page:
+    </p>
+</section>
+
+<section>
+    <h2>12. Висновки</h2>
+
+    <p>
+        У ході виконання лабораторної роботи було створено серверний застосунок на Node.js
+        та Express. Реалізовано логування HTTP-запитів через Morgan, файлове логування через
+        Winston, завантаження одного та кількох файлів через Multer, перевірку типу і розміру
+        файлів, middleware для обробки помилок, маршрут /status для моніторингу стану сервера
+        та запуск застосунку через PM2. Отримано практичні навички роботи з розширеними
+        можливостями Node.js-додатків.
+    </p>
+</section>
+
+</body>
+</html>

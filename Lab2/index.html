@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Лабораторна робота №2</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            line-height:1.7;
+            max-width:1200px;
+            margin:auto;
+            padding:40px;
+            background:#f5f7fa;
+        }
+
+        section{
+            background:white;
+            padding:25px;
+            margin-bottom:20px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.08);
+        }
+
+        h1,h2,h3{
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid #ddd;
+        }
+
+        th,td{
+            padding:10px;
+        }
+
+        img{
+            max-width:100%;
+        }
+
+        .code{
+            background:#f4f4f4;
+            padding:10px;
+            border-radius:8px;
+            overflow:auto;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<p>
+    <a href="../index.html"
+       style="display:inline-block;padding:10px 15px;background:#9cae6e;color:white;text-decoration:none;border-radius:8px;">
+        ← Назад до змісту звітів
+    </a>
+</p>
+
+<h1>
+    ЛАБОРАТОРНА РОБОТА №2
+</h1>
+
+<h2>
+    СТВОРЕННЯ БАЗИ ДАНИХ У MYSQL. ПІДКЛЮЧЕННЯ NODE.JS ДО MYSQL. РОБОТА З ORM SEQUELIZE.
+</h2>
+
+<section>
+
+    <h2>Зміст</h2>
+
+    <ol>
+        <li>Актуальність теми</li>
+        <li>Мета роботи</li>
+        <li>Завдання роботи</li>
+        <li>Об'єкт та предмет</li>
+        <li>Предмет роботи</li>
+        <li>Створення бази даних</li>
+        <li>Створення таблиць</li>
+        <li>SQL запити</li>
+        <li>Підключення Node.js</li>
+        <li>ORM Sequelize</li>
+        <li>Зв'язок One-to-Many</li>
+        <li>REST API тестування</li>
+        <li>Файлова структура</li>
+        <li>GitHub</li>
+        <li>Висновки</li>
+    </ol>
+</section>
+
+<section>
+
+    <h2>1. Актуальність теми</h2>
+
+    <p>
+        Розробка серверної частини веб-застосунків є важливою складовою сучасної веб-розробки. Використання MySQL, Node.js та ORM Sequelize дозволяє ефективно керувати даними та будувати масштабовані системи.    </p>
+
+</section>
+
+<section>
+
+    <h2>2. Мета роботи</h2>
+
+    <p>
+        Навчитися створювати базу даних MySQL, виконувати SQL запити, підключати Node.js та використовувати ORM Sequelize для роботи з даними.    </p>
+
+</section>
+
+<section>
+
+    <h2>3. Завдання роботи</h2>
+
+    <ul>
+        <li>Створити базу даних MySQL</li>
+        <li>Створити таблиці Users та Cats</li>
+        <li>Виконати SQL запити</li>
+        <li>Підключити Node.js до MySQL</li>
+        <li>Використати Sequelize</li>
+        <li>Реалізувати One-to-Many</li>
+        <li>Перевірити API через Thunder Client</li>
+    </ul>
+</section>
+
+<section>
+
+    <h2>4. Об'єкт та предмет роботи</h2>
+
+    <p><b>Об'єкт:</b> система Smart Cat Care</p> <p><b>Предмет:</b> методи роботи з базами даних MySQL та ORM Sequelize</p> </section>
+
+<section>
+
+    <h2>5. Предмет роботи</h2>
+
+    <p>
+        Методи та засоби розроблення адаптивних веб-застосунків для автоматизації процесів догляду за домашніми тваринами.
+    </p>
+
+</section>
+
+<section>
+    <h2>5. Встановлення та створення бази даних</h2>
+    <img src="assets/images/part1/1install.png">
+    <img src="assets/images/part1/2creation.png">
+</section>
+
+<section>
+    <h2>6. Структура таблиць</h2>
+    <img src="assets/images/part1/3tables.png">
+</section>
+
+<section>
+    <h2>7. SQL запити</h2>
+    <img src="assets/images/part1/4insert.png">
+    <img src="assets/images/part1/5select.png">
+    <img src="assets/images/part1/6update.png">
+    <img src="assets/images/part1/7delete.png">
+</section>
+
+<section>
+    <h2>8. ORM Sequelize</h2>
+    <p>Sequelize використовується для роботи з MySQL через JavaScript об'єкти замість SQL запитів.</p>
+    <img src="assets/images/part1/8terminal.png">
+</section>
+
+<section>
+    <h2>9. Запуск серверу</h2>
+    <img src="assets/images/part1/9connection.png">
+</section>
+
+<section>
+    <h2>10. Зв'язок One-to-Many</h2>
+    <p>Один користувач може мати багато котів.</p>
+</section>
+
+<section>
+    <h2>11. Тестування REST API (Thunder Client)</h2>
+    <h3>GET /users</h3>
+    <img src="assets/images/part2/1get.png">
+
+    <h3>POST /users</h3>
+    <img src="assets/images/part2/2post.png">
+
+    <h3>GET /users after create</h3>
+    <img src="assets/images/part2/3getForPost.png">
+
+    <h3>POST /cats</h3>
+    <img src="assets/images/part2/4postCat.png">
+
+    <h3>GET /cats</h3>
+    <img src="assets/images/part2/5getCatForPost.png">
+
+    <h3>PUT /cats</h3>
+    <img src="assets/images/part2/6put.png">
+
+    <h3>GET /cats after update</h3>
+    <img src="assets/images/part2/7getForPut.png">
+
+    <h3>DELETE /cats</h3>
+    <img src="assets/images/part2/8delete.png">
+
+    <h3>GET /cats after delete</h3>
+    <img src="assets/images/part2/9getForDelete.png">
+
+</section>
+
+<section>
+
+    <h2>12. Файлова структура проєкту</h2>
+
+    <pre>
+WEB-Backend-smart-cat-care
+│
+├── index.html
+│
+├── Lab2
+│   ├── config
+│   ├── models
+│   ├── server.js
+│   └── package.json
+</pre>
+
+</section>
+
+<section>
+
+    <h2>13. GitHub репозиторій</h2>
+
+    <p>
+        Repository:
+        https://github.com/ensyhs/WEB-Backend-smart-cat-care
+    </p>
+
+    <p>
+        Live Page:
+    </p>
+
+</section>
+
+<section>
+
+    <h2>14. Висновки</h2>
+
+    <p>
+        У ході виконання лабораторної роботи було створено базу даних MySQL, реалізовано підключення Node.js, використано ORM Sequelize та протестовано REST API.
+    </p>
+
+</section>
+
+
+</body>
+</html>

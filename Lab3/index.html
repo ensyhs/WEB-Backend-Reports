@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Лабораторна робота №3</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            line-height:1.7;
+            max-width:1200px;
+            margin:auto;
+            padding:40px;
+            background:#f5f7fa;
+        }
+
+        section{
+            background:white;
+            padding:25px;
+            margin-bottom:20px;
+            border-radius:12px;
+            box-shadow:0 0 10px rgba(0,0,0,0.08);
+        }
+
+        h1,h2,h3{
+            color:#2c3e50;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table,th,td{
+            border:1px solid #ddd;
+        }
+
+        th,td{
+            padding:10px;
+            vertical-align:top;
+        }
+
+        .code{
+            background:#f4f4f4;
+            padding:10px;
+            border-radius:8px;
+            overflow:auto;
+            white-space:pre-wrap;
+        }
+
+    </style>
+</head>
+<body>
+
+<p>
+    <a href="../index.html"
+       style="display:inline-block;padding:10px 15px;background:#9cae6e;color:white;text-decoration:none;border-radius:8px;">
+        ← Назад до змісту звітів
+    </a>
+</p>
+
+<h1>ЛАБОРАТОРНА РОБОТА №3</h1>
+
+<h2>
+    РОЗРОБКА ФУНКЦІОНАЛЬНОГО REST API. РЕЄСТРАЦІЯ ТА АВТОРИЗАЦІЯ КОРИСТУВАЧІВ.
+    ВАЛІДАЦІЯ ДАНИХ І ОБРОБКА ПОМИЛОК.
+</h2>
+
+<section>
+    <h2>Зміст</h2>
+
+    <ol>
+        <li>Актуальність теми</li>
+        <li>Мета роботи</li>
+        <li>Завдання роботи</li>
+        <li>Покроковий план виконання</li>
+        <li>Використані технології</li>
+        <li>Файлова структура</li>
+        <li>Підключення до бази даних</li>
+        <li>Модель користувача</li>
+        <li>Реалізовані маршрути REST API</li>
+        <li>Реалізація завдань лабораторної роботи</li>
+        <li>Тестування API</li>
+        <li>Аналіз результатів</li>
+        <li>Контрольні питання</li>
+        <li>Висновки</li>
+    </ol>
+</section>
+
+<section>
+    <h2>1. Актуальність теми</h2>
+
+    <p>
+        Для веб-застосунку Smart Cat Care важливо мати серверну частину, яка дозволяє безпечно
+        реєструвати користувачів, виконувати авторизацію, зберігати дані у базі та обмежувати доступ
+        до приватної інформації. REST API забезпечує стандартизовану взаємодію клієнта і сервера
+        через HTTP-запити.
+    </p>
+</section>
+
+<section>
+    <h2>2. Мета роботи</h2>
+
+    <p>
+        Розробити REST API на Node.js та Express для системи Smart Cat Care з реєстрацією,
+        авторизацією, JWT-токенами, ролями користувачів, валідацією даних, обробкою помилок
+        і збереженням користувачів у MySQL.
+    </p>
+</section>
+
+<section>
+    <h2>3. Завдання роботи</h2>
+
+    <ul>
+        <li>Встановити необхідні бібліотеки.</li>
+        <li>Реалізувати реєстрацію та авторизацію користувача.</li>
+        <li>Додати валідацію даних та обробку помилок.</li>
+        <li>Реалізувати захищений маршрут.</li>
+        <li>Протестувати API через Postman, Thunder Client або curl.</li>
+        <li>Додати підтвердження пароля, ролі користувачів, logout, оновлення профілю.</li>
+        <li>Зберігати користувачів у базі, реалізувати refresh token, логування помилок.</li>
+        <li>Обмежити кількість спроб входу, додати middleware для перевірки токена.</li>
+        <li>Реалізувати зміну пароля, видалення користувача, відновлення пароля, підтвердження email.</li>
+        <li>Реалізувати навчальну імітацію Google login.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>4. Використані технології</h2>
+
+    <table>
+        <tr>
+            <th>Технологія</th>
+            <th>Призначення</th>
+        </tr>
+        <tr>
+            <td>Node.js</td>
+            <td>Середовище виконання JavaScript на сервері.</td>
+        </tr>
+        <tr>
+            <td>Express</td>
+            <td>Створення REST API та обробка HTTP-запитів.</td>
+        </tr>
+        <tr>
+            <td>MySQL</td>
+            <td>Збереження користувачів у базі даних.</td>
+        </tr>
+        <tr>
+            <td>Sequelize</td>
+            <td>ORM для роботи з MySQL через JavaScript-моделі.</td>
+        </tr>
+        <tr>
+            <td>bcryptjs</td>
+            <td>Хешування паролів.</td>
+        </tr>
+        <tr>
+            <td>jsonwebtoken</td>
+            <td>Створення та перевірка JWT-токенів.</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>5. Файлова структура проєкту</h2>
+
+    <pre class="code">WEB-Backend-smart-cat-care
+│
+├── Lab3
+│   ├── config
+│   │   └── database.js
+│   ├── middleware
+│   │   └── auth.js
+│   ├── models
+│   │   ├── User.js
+│   │   └── Cat.js
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js</pre>
+</section>
+
+<section>
+    <h2>6. Підключення до бази даних</h2>
+
+    <p>
+        Для підключення використовується Sequelize. База даних має назву `smart_cat_care`.
+        За замовчуванням використовується користувач `root` і пароль `admin`.
+    </p>
+
+</section>
+
+<section>
+    <h2>7. Модель користувача</h2>
+
+    <p>
+        Для ЛР3 створена окрема таблиця `auth_users`, щоб не змінювати старі таблиці з ЛР2.
+        У таблиці зберігаються email, хеш пароля, роль, refresh token, токени підтвердження і лічильник невдалих спроб входу.
+    </p>
+
+</section>
+
+<section>
+    <h2>8. Реалізовані маршрути REST API</h2>
+
+    <table>
+        <tr>
+            <th>Метод</th>
+            <th>Маршрут</th>
+            <th>Опис</th>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/</td>
+            <td>Перевірка роботи сервера.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/register</td>
+            <td>Реєстрація користувача.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/confirm-email</td>
+            <td>Підтвердження email.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/login</td>
+            <td>Авторизація і створення access/refresh token.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/refresh</td>
+            <td>Оновлення access token.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/logout</td>
+            <td>Вихід із системи.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/profile</td>
+            <td>Захищений перегляд профілю.</td>
+        </tr>
+        <tr>
+            <td>PUT</td>
+            <td>/profile</td>
+            <td>Оновлення профілю.</td>
+        </tr>
+        <tr>
+            <td>PUT</td>
+            <td>/auth/change-password</td>
+            <td>Зміна пароля.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/forgot-password</td>
+            <td>Створення token для відновлення пароля.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/reset-password</td>
+            <td>Відновлення пароля.</td>
+        </tr>
+        <tr>
+            <td>POST</td>
+            <td>/auth/google</td>
+            <td>Навчальна імітація Google login.</td>
+        </tr>
+        <tr>
+            <td>GET</td>
+            <td>/admin/users</td>
+            <td>Перегляд користувачів тільки для admin.</td>
+        </tr>
+        <tr>
+            <td>DELETE</td>
+            <td>/users/:id</td>
+            <td>Видалення користувача.</td>
+        </tr>
+        <tr>
+            <td>GET/POST</td>
+            <td>/cats</td>
+            <td>Захищений ресурс системи Smart Cat Care.</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>9. Реалізація завдань лабораторної роботи</h2>
+
+    <h3>9.1 Встановлення необхідних бібліотек</h3>
+    <pre class="code">npm install express mysql2 sequelize bcryptjs jsonwebtoken</pre>
+
+    <h3>9.2 Реєстрація користувача</h3>
+    <pre class="code">app.post("/auth/register", asyncHandler(async (req, res) =&gt; {
+    validateRegisterBody(req.body);
+    const { name, email, password, role } = req.body;
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const emailConfirmToken = `confirm-${Date.now()}`;
+
+    const user = await User.create({
+        name,
+        email,
+        password: hashedPassword,
+        role: role || "user",
+        emailConfirmToken
+    });
+
+    res.status(201).json({ message: "Користувача зареєстровано", user, emailConfirmToken });
+}));</pre>
+
+    <h3>9.3 Авторизація користувача</h3>
+    <pre class="code">const passwordIsCorrect = await bcrypt.compare(password, user.password);
+
+if (!passwordIsCorrect) {
+    user.loginAttempts += 1;
+    await user.save();
+    throw createError(400, "Невірний пароль");
+}
+
+const accessToken = createAccessToken(user);
+const refreshToken = createRefreshToken(user);</pre>
+
+    <h3>9.4 Валідація даних та обробка помилок</h3>
+    <pre class="code">function validateEmail(email) {
+    return typeof email === "string" && emailRegex.test(email);
+}
+
+function validatePassword(password) {
+    return typeof password === "string" && password.length &gt;= 6;
+}
+
+app.use((error, req, res, next) =&gt; {
+    console.error(`[${new Date().toISOString()}]`, error.message);
+    res.status(error.status || 500).json({ message: error.message || "Помилка сервера" });
+});</pre>
+
+    <h3>9.5 Захищений маршрут</h3>
+    <pre class="code">app.get("/profile", authMiddleware, asyncHandler(async (req, res) =&gt; {
+    const user = await User.findByPk(req.user.id, {
+        attributes: ["id", "name", "email", "role", "emailConfirmed"]
+    });
+
+    res.json(user);
+}));</pre>
+
+    <h3>9.6 Підтвердження пароля при реєстрації</h3>
+    <pre class="code">if (password !== confirmPassword) {
+    throw createError(400, "Паролі не співпадають");
+}</pre>
+
+    <h3>9.7 Роль користувача admin/user</h3>
+    <pre class="code">function adminMiddleware(req, res, next) {
+    if (req.user.role !== "admin") {
+        return res.status(403).json({ message: "Доступ дозволено тільки адміністратору" });
+    }
+
+    next();
+}</pre>
+
+    <h3>9.8 Logout</h3>
+    <pre class="code">app.post("/auth/logout", authMiddleware, asyncHandler(async (req, res) =&gt; {
+    const user = await User.findByPk(req.user.id);
+    user.refreshToken = null;
+    await user.save();
+    res.json({ message: "Вихід виконано" });
+}));</pre>
+
+    <h3>9.9 Оновлення профілю</h3>
+    <pre class="code">app.put("/profile", authMiddleware, asyncHandler(async (req, res) =&gt; {
+    const { name, email } = req.body;
+    const user = await User.findByPk(req.user.id);
+
+    if (name) user.name = name;
+    if (email) user.email = email;
+
+    await user.save();
+    res.json({ message: "Профіль оновлено", user });
+}));</pre>
+
+    <h3>9.10 Збереження користувачів у базі</h3>
+    <pre class="code">sequelize.authenticate()
+    .then(() =&gt; sequelize.sync())
+    .then(() =&gt; {
+        app.listen(3000, () =&gt; {
+            console.log("Server running on http://localhost:3000");
+        });
+    });</pre>
+
+    <h3>9.11 Refresh token</h3>
+    <pre class="code">app.post("/auth/refresh", asyncHandler(async (req, res) =&gt; {
+    const decoded = jwt.verify(refreshToken, REFRESH_SECRET);
+    const user = await User.findByPk(decoded.id);
+    res.json({ accessToken: createAccessToken(user) });
+}));</pre>
+
+    <h3>9.12 Логування помилок</h3>
+    <pre class="code">console.error(`[${new Date().toISOString()}]`, error.message);</pre>
+
+    <h3>9.13 Обмеження кількості спроб входу</h3>
+    <pre class="code">if (user.loginAttempts &gt;= MAX_LOGIN_ATTEMPTS) {
+    user.lockUntil = new Date(Date.now() + LOCK_TIME_MS);
+}</pre>
+
+    <h3>9.14 Middleware для перевірки токена</h3>
+    <pre class="code">const token = header.startsWith("Bearer ") ? header.slice(7) : header;
+req.user = jwt.verify(token, ACCESS_SECRET);</pre>
+
+    <h3>9.15 Зміна пароля</h3>
+    <pre class="code">app.put("/auth/change-password", authMiddleware, asyncHandler(async (req, res) =&gt; {
+    const oldPasswordIsCorrect = await bcrypt.compare(oldPassword, user.password);
+    if (!oldPasswordIsCorrect) throw createError(400, "Старий пароль невірний");
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+}));</pre>
+
+    <h3>9.16 Видалення користувача</h3>
+    <pre class="code">app.delete("/users/:id", authMiddleware, asyncHandler(async (req, res) =&gt; {
+    await User.destroy({ where: { id: req.params.id } });
+    res.json({ message: "Користувача видалено" });
+}));</pre>
+
+    <h3>9.17 Відновлення пароля</h3>
+    <pre class="code">user.resetToken = `reset-${Date.now()}`;
+await user.save();</pre>
+
+    <h3>9.18 Підтвердження email</h3>
+    <pre class="code">user.emailConfirmed = true;
+user.emailConfirmToken = null;
+await user.save();</pre>
+
+    <h3>9.19 OAuth Google login</h3>
+    <p>
+        Для виконання лабораторної роботи реалізовано навчальну імітацію Google login:
+        маршрут приймає `name` та `email`, створює або знаходить користувача і повертає JWT.
+        Реальні Google OAuth ключі не використовуються, щоб не ускладнювати роботу.
+    </p>
+    <pre class="code">app.post("/auth/google", asyncHandler(async (req, res) =&gt; {
+    const { email, name } = req.body;
+    let user = await User.findOne({ where: { email } });
+    if (!user) {
+        user = await User.create({ name, email, password: await bcrypt.hash(`google-${Date.now()}`, 10), emailConfirmed: true });
+    }
+    res.json({ accessToken: createAccessToken(user), refreshToken: createRefreshToken(user) });
+}));</pre>
+</section>
+
+<section>
+    <h2>10. Тестування API</h2>
+
+    <h3>10.1 Перевірка сервера</h3>
+    <img src="assets/images/part1/1serverTest.png">
+
+    <h3>10.2 Реєстрація</h3>
+    <img src="assets/images/part1/2postUserCreate.png">
+
+
+    <h3>10.3 Підтвердження email</h3>
+    <img src="assets/images/part1/3postEmailConfirm.png">
+
+
+    <h3>10.4 Авторизація</h3>
+    <img src="assets/images/part1/4postLogin.png">
+
+
+    <h3>10.5 Захищений маршрут</h3>
+    <img src="assets/images/part1/5getProfile.png">
+
+
+    <h3>10.6 Оновлення профілю</h3>
+    <img src="assets/images/part1/6putUserUpdate.png">
+
+
+    <h3>10.7 Refresh token</h3>
+    <img src="assets/images/part1/7postRefreshToken.png">
+
+    <h3>10.8 Зміна паролю</h3>
+    <img src="assets/images/part1/8putPasswordChange.png">
+
+    <h3>10.9 Забутий пароль та його відновлення</h3>
+    <img src="assets/images/part1/9postPasswordForgot.png">
+    <img src="assets/images/part1/10postPasswordReset.png">
+
+    <h3>10.10 Logout</h3>
+    <img src="assets/images/part1/11postLogout.png">
+
+
+    <h3>10.11 Помилка валідації</h3>
+    <img src="assets/images/part2/6postValidationError.png">
+
+
+    <h3>10.12 Google Login (навчальний)</h3>
+    <img src="assets/images/part2/1postLoginGoogle.png">
+
+    <h3>10.13 Дані користувачів у MySQL</h3>
+    <img src="assets/images/part2/5workbench.png">
+
+    <h3>10.14 Створення кота</h3>
+    <img src="assets/images/part2/2postCatCreate.png">
+
+    <h3>10.15 Перегляд своїх котів</h3>
+    <img src="assets/images/part2/3getCatShow.png">
+
+    <h3>10.16 Видалення користувача</h3>
+    <img src="assets/images/part2/4deleteUserDelete.png">
+
+</section>
+
+<section>
+    <h2>12. Аналіз отриманих результатів</h2>
+
+    <p>
+        У результаті тестування було перевірено створення користувача, підтвердження email,
+        авторизацію, отримання JWT, доступ до захищеного маршруту, оновлення профілю,
+        refresh token, logout, відновлення пароля і обмеження кількості невдалих спроб входу.
+        Дані користувачів зберігаються у таблиці `auth_users`, а паролі збережені не у відкритому
+        вигляді, а як bcrypt-хеші.
+    </p>
+</section>
+
+<section>
+    <h2>13. GitHub репозиторій</h2>
+
+    <p>
+        Repository:
+        https://github.com/ensyhs/WEB-Backend-smart-cat-care
+    </p>
+
+    <p>
+        Live Page:
+    </p>
+</section>
+
+
+<section>
+    <h2>14. Висновки</h2>
+
+    <p>
+        У ході виконання лабораторної роботи було створено REST API для Smart Cat Care.
+        Реалізовано реєстрацію, авторизацію, JWT, refresh token, logout, ролі користувачів,
+        захищені маршрути, валідацію, обробку помилок, логування, обмеження спроб входу,
+        підтвердження email, відновлення і зміну пароля. Отримано практичні навички розробки
+        backend-застосунку на Node.js, Express, MySQL та Sequelize.
+    </p>
+</section>
+
+</body>
+</html>
